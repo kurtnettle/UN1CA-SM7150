@@ -245,40 +245,15 @@ for is64 in [False, True]:
 EOF
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Restoring One UI 9 Live Blur in floating_feature.xml"
-for ff in "$WORK_DIR/system/system/etc/floating_feature.xml" "$WORK_DIR/vendor/etc/floating_feature.xml"; do
-    if [ -f "$ff" ]; then
-        sed -i 's/3D_SURFACE_TRANSITION_FLAG>FALSE/3D_SURFACE_TRANSITION_FLAG>TRUE/' "$ff"
-        sed -i 's/CAPTURED_BLUR>FALSE/CAPTURED_BLUR>TRUE/' "$ff"
-        sed -i 's/PARTIAL_BLUR>FALSE/PARTIAL_BLUR>TRUE/' "$ff"
-    fi
-done
+LOG_STEP_IN "- Disable HDR display boost"
+SET_PROP "system" "ro.surface_flinger.has_HDR_display" "false"
+SET_PROP "vendor" "ro.surface_flinger.has_HDR_display" "false"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Tuning UI responsiveness, smoothness and dexopt for Snapdragon 730G"
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "ro.hwui.use_vulkan" "false"
-SET_PROP "system" "ro.surface_flinger.supports_background_blur" "1"
-SET_PROP "system" "persist.sys.unica.nativeblur" "true"
-SET_PROP "system" "renderthread.skia.reduceopstasksplitting" "true"
+LOG_STEP_IN "- Enable triple-buffer"
 SET_PROP "system" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
-SET_PROP "system" "ro.surface_flinger.has_HDR_display" "false"
-SET_PROP "system" "persist.sys.scrollingcache" "3"
-SET_PROP "system" "sys.sysctl.swappiness" "100"
-SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
-SET_PROP "system" "dalvik.vm.boot-dex2oat-threads" "8"
-SET_PROP "system" "dalvik.vm.dex2oat-cpu-set" "0,1,2,3,4,5,6,7"
-SET_PROP "system" "dalvik.vm.boot-dex2oat-cpu-set" "0,1,2,3,4,5,6,7"
-SET_PROP "system" "dalvik.vm.dex2oat64.enabled" "true"
-
-SET_PROP "vendor" "debug.hwui.renderer" "skiagl"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "false"
-SET_PROP "vendor" "ro.surface_flinger.supports_background_blur" "1"
-SET_PROP "vendor" "persist.sys.unica.nativeblur" "true"
-SET_PROP "vendor" "renderthread.skia.reduceopstasksplitting" "true"
 SET_PROP "vendor" "ro.surface_flinger.max_frame_buffer_acquired_buffers" "3"
-SET_PROP "vendor" "ro.surface_flinger.has_HDR_display" "false"
-SET_PROP "vendor" "sys.sysctl.swappiness" "100"
+LOG_STEP_OUT
 
 LOG_STEP_IN "- Disabling HDR brightness boost and HDR display capabilities in services.jar"
 SMALI_PATCH "system" "system/framework/services.jar" \
