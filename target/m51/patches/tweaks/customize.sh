@@ -136,32 +136,6 @@ if [ -f "$WORK_DIR/system/system/etc/init/surfaceflinger.rc" ]; then
 fi
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Enabling Hardware Acceleration & Full One UI 9 Live Blur"
-SET_PROP "vendor" "debug.egl.hw" "1"
-SET_PROP "vendor" "debug.sf.hw" "1"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "false"
-SET_PROP "vendor" "debug.hwui.renderer" "skiagl"
-SET_PROP "vendor" "ro.surface_flinger.supports_background_blur" "1"
-SET_PROP "vendor" "persist.sys.unica.nativeblur" "true"
-SET_PROP "vendor" "sys.sysctl.swappiness" "100"
-
-SET_PROP "system" "debug.egl.hw" "1"
-SET_PROP "system" "debug.sf.hw" "1"
-SET_PROP "system" "ro.hwui.use_vulkan" "false"
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "ro.surface_flinger.supports_background_blur" "1"
-SET_PROP "system" "persist.sys.unica.nativeblur" "true"
-SET_PROP "system" "sys.sysctl.swappiness" "100"
-
-SET_PROP "vendor" "ro.sf.blurs_are_expensive" --delete
-SET_PROP "system" "ro.sf.blurs_are_expensive" --delete
-SET_PROP "vendor" "debug.renderengine.backend" --delete
-SET_PROP "system" "debug.renderengine.backend" --delete
-
-if [ -f "$WORK_DIR/vendor/build.prop" ]; then
-    sed -i 's/^ro\.hwui\.use_vulkan=.*/ro.hwui.use_vulkan=false/' "$WORK_DIR/vendor/build.prop"
-fi
-LOG_STEP_OUT
 
 LOG_STEP_IN "- Neutralizing kernel 4.14 BPF GPU memory tracking abort in libmeminfo"
 if [ -f "$WORK_DIR/system/system/lib64/libmeminfo.so" ]; then
