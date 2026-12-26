@@ -6,6 +6,18 @@
 # - DO NOT add the partition name at the start of any entry (eg. "/system/dpolicy_system")
 # - DO NOT add a slash at the start of any entry (eg. "/dpolicy_system")
 
+# AR Shits
+SYSTEM_DEBLOAT+="
+system/app/ARCore
+system/app/ARDrawing
+system/app/ARZone
+"
+
+# Bixby WakeUp
+SYSTEM_DEBLOAT+="
+system/app/BixbyWakeup
+"
+
 # Overlays
 SYSTEM_DEBLOAT+="
 system/app/WifiRROverlayAppH2E
@@ -27,7 +39,9 @@ system/lib64/vendor.samsung.hardware.security.hdcp.keyprovisioning@1.0.so
 
 # GameDriver
 SYSTEM_DEBLOAT+="
+system/priv-app/GameDriver-SM8350
 system/priv-app/GameDriver-SM8450
+system/priv-app/GameDriver-SM8550
 "
 
 # Apps debloat
