@@ -1,0 +1,13 @@
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/workspace
+      - /lib/modules:/lib/modules:ro
+    working_dir: /workspace
+    shm_size: '2gb'
+    tty: true 
+    stdin_open: true

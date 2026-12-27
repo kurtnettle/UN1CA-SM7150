@@ -1,0 +1,61 @@
+# Build outputs
+out/
+build/
+*.zip
+*.img
+
+# Git
+.git/
+.gitignore
+
+# Cache directories
+.ccache/
+__pycache__/
+*.pyc
+.gradle/
+
+# Firmware downloads (if you have local copies)
+*.tar
+*.tar.gz
+*.zip
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Docker files (to avoid recursive building)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+*.md
+docs/
+
+# Test files (if not needed in container)
+test/
+tests/
+
+external/
+platform/
+prebuilts/
+scripts/
+security/
+target/
+unica/
